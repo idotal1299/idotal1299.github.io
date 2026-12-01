@@ -21,4 +21,4 @@ One static page: HTML, CSS and plain JavaScript, with no framework and no build 
 
 [idotal1299@gmail.com](mailto:idotal1299@gmail.com)
 
-<sub>Onboard footage: 2 Seas Motorsport Mercedes-AMG GT3, car 18, Barcelona. Driver: Guy.</sub>
+<sub>Onboard footage: Mercedes-AMG GT3, Barcelona.</sub>

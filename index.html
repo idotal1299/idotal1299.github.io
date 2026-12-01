@@ -30,7 +30,7 @@
            reading, slightly condensed for instrument keys.
    Layout  Left aligned, one column, in story order. The name spans the page. Dark is kept for screens:
            the lap and the agents.
-   One loud thing: Guy's lap. Everything around it stays quiet. */
+   One loud thing: the lap. Everything around it stays quiet. */
 :root{
   --paper:#FBFBFC; --panel:#FFFFFF; --ink:#0C0D10; --text:#262A31; --graphite:#555B66; --mute:#6B7280;
   --line:#E3E6EC; --tint:#EDF2FE;
@@ -413,7 +413,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 
     <div class="beat rv">
       <h3>On a real lap</h3>
-      <p class="body">One lap of Barcelona in a Mercedes-AMG GT3, driven by Guy. Scroll through it.</p>
+      <p class="body">One lap of Barcelona in a Mercedes-AMG GT3. Scroll through it.</p>
     </div>
   </div>
 
@@ -452,7 +452,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
       </div>
       <div class="lap-stick">
         <div class="stage" id="stage" data-mode="0">
-          <video id="lapv" muted playsinline loop preload="none" poster="guy-lap.jpg" src="guy-lap.mp4" aria-label="Onboard video of the lap"></video>
+          <video id="lapv" muted playsinline loop preload="none" poster="lap.jpg" src="lap.mp4" aria-label="Onboard video of the lap"></video>
           <canvas id="lapc" aria-hidden="true"></canvas>
           <span class="stage-tag"><i></i><b id="stageTag">The onboard, as filmed</b></span>
           <button type="button" class="start" id="lapStart" aria-label="Play the lap"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Play the lap</span></button>
@@ -477,7 +477,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
             <button type="button" aria-label="Step 5, checked against the car">5</button>
           </div>
         </div>
-        <p class="credit">Onboard: 2 Seas Motorsport Mercedes-AMG GT3, car 18, Barcelona. Cropped. Driver: Guy.</p>
+        <p class="credit">Onboard: Mercedes-AMG GT3, Barcelona. Cropped.</p>
       </div>
     </div>
   </div>
@@ -513,7 +513,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
       <p class="key above"><span><b>262</b> heard by the model</span><span>260 the car's own telemetry</span></p>
       <div class="tblwrap">
         <table class="tbl deb">
-          <caption class="sr">Guy's lap, braking zone by braking zone: what the model heard, with the car's own telemetry beneath each value</caption>
+          <caption class="sr">The lap, braking zone by braking zone: what the model heard, with the car's own telemetry beneath each value</caption>
           <thead>
             <tr><th scope="col">Zone</th><th scope="col">Brakes at<small>lap time</small></th><th scope="col">From<small>km/h</small></th><th scope="col">Slowest<small>km/h</small></th><th scope="col">Gear<small>lowest</small></th><th scope="col">Full throttle<small>after braking</small></th></tr>
           </thead>
@@ -563,7 +563,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
       <div class="tblwrap">
         <table class="tbl tests">
           <thead>
-            <tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">Guy's lap</th></tr>
+            <tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">Barcelona lap</th></tr>
           </thead>
           <tbody>
             <tr><th scope="row">Braking point, typical error</th><td>0.04 s</td></tr>
@@ -793,7 +793,7 @@ function drawFrame(ctx,x,y,w,h,t){if(!framesOK)return false;var k=clamp(Math.rou
   ctx.imageSmoothingQuality='high';ctx.drawImage(frames,c*FR.w,r*FR.h,FR.w,FR.h,x,y,w,h);return true;}
 if(IO){var pio=new IntersectionObserver(function(es){if(es[0].isIntersecting){loadPics();pio.disconnect();}},{rootMargin:'900px 0px'});pio.observe($('lap'));}else loadPics();
 
-/* ---------- Guy's lap ---------- */
+/* ---------- the lap ---------- */
 var stage=$('stage'),video=$('lapv'),cv=$('lapc'),tagEl=$('stageTag'),timeEl=$('lapTime'),playBtn=$('lapPlay'),soundBtn=$('lapSound');
 var TAGS=['The onboard, as filmed','Only the sound','The sound, read as it plays','Telemetry from sound','Checked against the car'];
 var ORDERS=[1.5,2.5,4,5];                 /* the four loudest tones in this car's engine note, as multiples of crank speed */
