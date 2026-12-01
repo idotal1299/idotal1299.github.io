@@ -2,7 +2,7 @@
 
 # Ido Tal
 
-**Backend automation developer.** I love digging into data, and I love motorsport.
+I love technology and building software, and I love motorsport.
 
 **Live site: [idotal1299.github.io](https://idotal1299.github.io)**
 
