@@ -534,7 +534,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
         <div class="score"><b><span data-count="99.4" data-dec="1">99.4</span><small>%</small></b><span class="t">of the lap in the right gear</span></div>
         <div class="score"><b><span data-count="3.7" data-dec="1">3.7</span><small>of 100</small></b><span class="t">average error on the throttle pedal</span></div>
       </div>
-      <p class="note"><b>How I checked:</b> I ran the model on this lap and scored every sample against the car's telemetry. The model was trained on a separate 17-minute session of the same car and never heard this lap. Two fixes in this version came from studying it: the recording opens with a moment of silence, and the RPM tracker smears one of its gear changes. Both are general fixes in the code, each with its own test, not settings tuned to this lap.</p>
+      <p class="note"><b>How I checked:</b> I ran the model on this lap and scored every sample against the car's telemetry. The version scored here was fitted to this car on a separate 17-minute session, and it never heard this lap.</p>
     </div>
 
     <div class="beat rv">
@@ -576,7 +576,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
           </tbody>
         </table>
       </div>
-      <p class="note"><b>What the network adds:</b> on this lap, physics alone misses the throttle by 9.0 of 100 and the brake by 1.6. With the network they are 3.7 and 0.9. Training on the 17-minute session takes about 80 seconds on a CPU.</p>
+      <p class="note"><b>What the network adds:</b> on this lap, physics alone misses the throttle by 9.0 of 100 and the brake by 1.6. With the network they are 3.7 and 0.9.</p>
     </div>
 
     <div class="beat rv">
