@@ -2,7 +2,7 @@
 
 # Ido Tal
 
-I love technology and building software, and I love motorsport.
+I love building software and motorsport.
 
 **Live site: [idotal1299.github.io](https://idotal1299.github.io)**
 
