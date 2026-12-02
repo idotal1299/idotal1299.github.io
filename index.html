@@ -28,9 +28,9 @@
            only as throttle and brake.
    Type    One family, Archivo, at three widths: expanded and heavy for the name and headings, normal for
            reading, slightly condensed for instrument keys.
-   Layout  The name spans the page, with one claim and the portrait. Then the lap told step by step as
-           you scroll, the proof, about me, the project in short, experience and contact. The full
-           technical write-up lives on its own page, project.html.
+   Layout  The name spans the page, with one claim and the portrait. Then about me, and then the project:
+           its title, the lap told step by step as you scroll, the proof, the model and the backend.
+           Experience and contact close the page. The full write-up lives on its own page, project.html.
    One loud thing: the lap. Everything around it stays quiet. */
 :root{
   --paper:#FBFBFC; --panel:#FFFFFF; --ink:#0C0D10; --text:#262A31; --graphite:#555B66; --mute:#6B7280;
@@ -147,8 +147,10 @@ h1 .w{display:inline-block}
   .credit{display:none}
   .lstep,.lstep:first-child,.lstep:last-child{min-height:52vh;justify-content:flex-start;padding-top:22px}
 }
-/* the lap story, right under the hero */
-.sec.lapsec{padding-top:clamp(56px,8vw,104px)}
+/* the project opens with its title, then the lap story as a beat */
+.beat{margin-top:clamp(40px,5.4vw,72px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line)}
+.beat>*+*{margin-top:18px}
+.body{max-width:40em;color:var(--text)}
 /* sections */
 .sec{padding-top:clamp(76px,11vw,150px)}
 .sec-head{max-width:46rem}
@@ -269,11 +271,31 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
   </div>
 </section>
 
-<section class="sec lapsec" id="lap-story" aria-labelledby="h-lap">
+<section class="sec wrap about" id="about" aria-labelledby="h-about">
+  <div class="about-panel rv">
+    <div class="about-head">
+      <h2 id="h-about">About me</h2>
+      <p class="intro">I like to own a problem from the first question to something that actually runs.</p>
+    </div>
+    <ul class="traits">
+      <li style="--c:var(--sky)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Ambitious</b><span class="t">On my own time I built a complete race-engineering app, solo, from live timing feeds to a model that hears the engine.</span></li>
+      <li style="--c:#8A5CF6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Creative</b><span class="t">The data I wanted sat in the teams' loggers, out of reach. So I taught a model to hear it in the sound of the engine.</span></li>
+      <li style="--c:#E8930C"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6"/><path d="M6 19l6-6 6 6"/></svg></span><b>A leader</b><span class="t">A commander in the Givati Brigade, leading and training a team of soldiers.</span></li>
+      <li style="--c:#1597D3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted</b><span class="t">Five years at the Prime Minister's Office, handling sensitive matters with discretion.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="project" aria-labelledby="h-project">
   <div class="wrap">
     <div class="sec-head rv">
-      <h2 id="h-lap">On a real lap</h2>
-      <p class="intro">One lap of Barcelona in a Mercedes-AMG GT3. Scroll through it.</p>
+      <span class="kick">Personal project</span>
+      <h2 id="h-project">Future Racing Tech</h2>
+      <p class="intro">A race-engineering app I designed and built on my own time. It follows a race live, and it reads a driver's inputs from the sound of the engine.</p>
+    </div>
+    <div class="beat rv" id="lap-story">
+      <h3>On a real lap</h3>
+      <p class="body">One lap of Barcelona in a Mercedes-AMG GT3. Scroll through it.</p>
     </div>
   </div>
 
@@ -352,27 +374,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
   <p class="note">On a lap of Barcelona the model never heard, measured against the car's own telemetry.</p>
 </section>
 
-<section class="sec wrap about" id="about" aria-labelledby="h-about">
-  <div class="about-panel rv">
-    <div class="about-head">
-      <h2 id="h-about">About me</h2>
-      <p class="intro">I like to own a problem from the first question to something that actually runs.</p>
-    </div>
-    <ul class="traits">
-      <li style="--c:var(--sky)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Ambitious</b><span class="t">On my own time I built a complete race-engineering app, solo, from live timing feeds to a model that hears the engine.</span></li>
-      <li style="--c:#8A5CF6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Creative</b><span class="t">The data I wanted sat in the teams' loggers, out of reach. So I taught a model to hear it in the sound of the engine.</span></li>
-      <li style="--c:#E8930C"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6"/><path d="M6 19l6-6 6 6"/></svg></span><b>A leader</b><span class="t">A commander in the Givati Brigade, leading and training a team of soldiers.</span></li>
-      <li style="--c:#1597D3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted</b><span class="t">Five years at the Prime Minister's Office, handling sensitive matters with discretion.</span></li>
-    </ul>
-  </div>
-</section>
-
-<section class="sec wrap" id="project" aria-labelledby="h-project">
-  <div class="sec-head rv">
-    <span class="kick">Personal project</span>
-    <h2 id="h-project">Future Racing Tech</h2>
-    <p class="intro">A race-engineering app I designed and built on my own time. It follows a race live, and it reads a driver's inputs from the sound of the engine.</p>
-  </div>
+<section class="wrap" aria-label="The model and the backend">
   <div class="pj rv">
     <div>
       <h3>The model</h3>
