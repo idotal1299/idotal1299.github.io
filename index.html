@@ -23,13 +23,14 @@
 <style>
 /* Design plan
    Colour  paper #FBFBFC, ink #0C0D10, graphite #555B66, blue #1F55F0 (links, keys, buttons), screen navy #0A0F1E.
-           Sky #3A6CFF for display type: the name and the section titles. Green and red appear only as
-           throttle and brake.
+           Sky #3A6CFF for display type: the name and the section titles. Lavender #F3F1FC (the portrait's
+           backdrop) behind About me, whose four marks add violet, amber and cyan. Green and red appear
+           only as throttle and brake.
    Type    One family, Archivo, at three widths: expanded and heavy for the name and headings, normal for
            reading, slightly condensed for instrument keys.
-   Layout  The first screen says it all: the name, one claim, and the lap with what the model heard drawn
-           on it. Then the lap told step by step as you scroll, the proof, the project in short,
-           experience and contact. The full technical write-up lives on its own page, project.html.
+   Layout  The name spans the page, with one claim and the portrait. Then the lap told step by step as
+           you scroll, the proof, about me, the project in short, experience and contact. The full
+           technical write-up lives on its own page, project.html.
    One loud thing: the lap. Everything around it stays quiet. */
 :root{
   --paper:#FBFBFC; --panel:#FFFFFF; --ink:#0C0D10; --text:#262A31; --graphite:#555B66; --mute:#6B7280;
@@ -84,26 +85,20 @@ h1 .w{display:inline-block}
 .btn:hover{background:var(--blue-deep);color:#fff}
 .js .fade{opacity:0;transform:translateY(12px)}
 .js.go .fade{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.4s)}
-/* hero: below the name, the claim and the lap with what the model heard */
-.hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"who lap" "claim lap" "lead lap" "acts lap";grid-template-rows:auto auto auto 1fr;column-gap:clamp(28px,4.4vw,64px);margin-top:clamp(16px,2.2vw,30px)}
-.who{grid-area:who;display:flex;align-items:center;gap:14px}
-.face{width:56px;height:56px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 14%;border:1px solid var(--line)}
-.role{font-size:clamp(17px,1.6vw,22px);font-weight:620;font-stretch:112%;line-height:1.25;color:var(--graphite)}
-.claim{grid-area:claim;margin-top:clamp(16px,2vw,26px);font-size:clamp(25px,2.6vw,36px);line-height:1.14;font-weight:720;font-stretch:108%;letter-spacing:-.024em;text-wrap:balance}
-.lead{grid-area:lead;margin-top:clamp(12px,1.4vw,18px);max-width:34em;font-size:clamp(16px,1.25vw,17.5px);line-height:1.55;color:var(--text)}
-.hero .acts{grid-area:acts;align-self:start;display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2vw,26px)}
-.hero-lap{grid-area:lap;align-self:start;margin-top:4px}
-.hero-lap figcaption{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--mute);max-width:46em}
-@media(max-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"who" "claim" "lap" "lead" "acts";grid-template-rows:none}
-  .hero-lap{margin-top:clamp(18px,4vw,26px)}
+.hero-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,24vw,290px);grid-template-areas:"role pic" "text pic";grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,72px);margin-top:clamp(14px,2vw,26px)}
+.role{grid-area:role;font-size:clamp(17px,1.9vw,23px);font-weight:620;font-stretch:112%;color:var(--graphite)}
+.hero-text{grid-area:text}
+.portrait{grid-area:pic}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 14%;border-radius:var(--r);border:1px solid var(--line)}
+.js .portrait img{clip-path:inset(100% 0 0 0)}
+.js.go .portrait img{clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1) .35s}
+.claim{margin-top:clamp(18px,2.6vw,34px);max-width:21em;font-size:clamp(25px,3.4vw,44px);line-height:1.12;font-weight:720;font-stretch:108%;letter-spacing:-.024em;text-wrap:balance}
+.lead{margin-top:clamp(14px,1.8vw,22px);max-width:35em;font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.55;color:var(--text)}
+@media(max-width:700px){
+  .hero-body{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"pic role" "text text";column-gap:14px;align-items:center}
+  .portrait img{border-radius:12px}
 }
-@media(max-width:700px){.face{width:48px;height:48px}}
-/* short laptop screens: keep the whole lap above the fold */
-@media(min-width:901px) and (max-height:820px){
-  .hero{padding-top:12px}
-  .hero-grid{grid-template-columns:minmax(0,5.6fr) minmax(0,6.4fr);margin-top:14px}
-}
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2vw,26px)}
 /* the lap: steps on the left, the stage pinned on the right */
 .lap{padding-top:clamp(18px,2.4vw,30px)}
 .lap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px)}
@@ -152,13 +147,8 @@ h1 .w{display:inline-block}
   .credit{display:none}
   .lstep,.lstep:first-child,.lstep:last-child{min-height:52vh;justify-content:flex-start;padding-top:22px}
 }
-/* the lap story, right under the hero; the hero's own stage keeps its card look on phones */
+/* the lap story, right under the hero */
 .sec.lapsec{padding-top:clamp(56px,8vw,104px)}
-@media(max-width:900px){
-  .hero-lap .stage{border-radius:calc(var(--r) + 2px);box-shadow:0 34px 70px -42px rgba(10,15,30,.75)}
-  .hero-lap .cbtn{padding:0 14px}
-  .hero-lap .cbtn span{display:inline}
-}
 /* sections */
 .sec{padding-top:clamp(76px,11vw,150px)}
 .sec-head{max-width:46rem}
@@ -199,6 +189,21 @@ h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-heigh
 .more{margin-top:clamp(22px,3vw,30px)}
 @media(max-width:760px){.pj{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:900px){.pj-more{grid-template-columns:minmax(0,1fr)}}
+/* about me */
+.about{padding-top:clamp(44px,6.4vw,88px)}
+.about-panel{background:var(--lav);border-radius:calc(var(--r) + 8px);padding:clamp(24px,4.2vw,56px)}
+.about-head{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);align-items:end;gap:14px clamp(24px,5vw,72px)}
+.about-head .intro{max-width:34em;font-size:clamp(17.5px,1.6vw,20.5px);line-height:1.5;color:var(--text)}
+.traits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.6vw,36px);margin-top:clamp(26px,3.4vw,44px)}
+.traits li{padding-top:16px;border-top:3px solid var(--c)}
+.traits .ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:#fff;color:var(--c)}
+.traits .ic svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.traits b{display:block;margin-top:12px;font-stretch:112%;font-size:19px;font-weight:760;line-height:1.25;letter-spacing:-.01em}
+.traits span.t{display:block;margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--graphite)}
+.about .off{margin-top:clamp(22px,3vw,34px);padding-top:16px;border-top:1px solid var(--lav-line);font-size:16px;color:var(--text)}
+.about .off b{font-weight:720;color:var(--ink)}
+@media(max-width:960px){.about-head{grid-template-columns:minmax(0,1fr)}.traits{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.traits{grid-template-columns:minmax(0,1fr)}.traits li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px}.traits .ic{grid-row:span 2}.traits b{margin-top:0;align-self:center}}
 .shot img{width:100%;height:auto;border-radius:12px;border:1px solid #1c2338;background:#0d0f14}
 .shot figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--mute)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -226,6 +231,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .js h1 .w,.js .fade,.js .rv{opacity:1 !important;transform:none !important;transition:none !important}
+  .js .portrait img{clip-path:none !important;transition:none !important}
   .cbtn.nudge{animation:none}
 }
 </style>
@@ -236,8 +242,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
   <div class="wrap">
     <a class="brand" href="#home">Ido Tal</a>
     <nav class="nav" aria-label="Sections">
+      <a href="#about">About</a>
       <a href="#project">Project</a>
-      <a href="#experience">Experience</a>
+      <a href="#experience" class="opt">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
@@ -248,42 +255,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 
 <section class="hero wrap" id="home">
   <div class="namebox"><h1 id="name"><span class="w" style="--i:0">Ido</span> <span class="w" style="--i:1">Tal</span></h1></div>
-  <div class="hero-grid">
-    <div class="who fade" style="--d:.5s">
-      <img class="face" src="ido.jpg" width="760" height="950" alt="Ido Tal">
-      <p class="role">Backend automation developer</p>
-    </div>
-    <p class="claim fade" style="--d:.62s">I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.</p>
-    <figure class="hero-lap fade" style="--d:.8s">
-      <div class="stage started" id="heroStage">
-        <video id="heroV" muted playsinline loop preload="auto" poster="lap.jpg" src="lap.mp4#t=8" aria-label="Onboard video of a Mercedes-AMG GT3 at Barcelona, with the telemetry the model heard in the engine sound drawn over it"></video>
-        <canvas id="heroC" aria-hidden="true"></canvas>
-        <span class="stage-tag"><i></i><b>Telemetry from sound</b></span>
-        <button type="button" class="start" id="heroStart" aria-label="Play the video"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>Play</span></button>
+  <div class="hero-body">
+    <p class="role fade" style="--d:.5s">Backend automation developer</p>
+    <figure class="portrait"><img src="ido.jpg" width="760" height="950" alt="Ido Tal"></figure>
+    <div class="hero-text">
+      <p class="claim fade" style="--d:.62s">I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.</p>
+      <p class="lead fade" style="--d:.74s">At work I build backend automation in Python, and the layer that connects software to hardware. The model is part of Future Racing Tech, a race-engineering app I built on my own time.</p>
+      <div class="acts fade" style="--d:.86s">
+        <a class="btn" href="#lap-story">See how it works</a>
+        <a class="btn ghost" href="mailto:idotal1299@gmail.com">Email me</a>
       </div>
-      <div class="ctrl">
-        <button type="button" class="cbtn" id="heroPlay" aria-label="Play">
-          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14"/></svg>
-          <span>Play</span>
-        </button>
-        <button type="button" class="cbtn" id="heroSound" aria-label="Turn the sound on">
-          <svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM17 9.5l4 5M21 9.5l-4 5"/></svg>
-          <svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></svg>
-          <span>Sound off</span>
-        </button>
-      </div>
-      <figcaption>Every number on the video was heard in the engine sound. The white marks and the line at the bottom are the car's own telemetry, for comparison. The model never heard this lap.</figcaption>
-    </figure>
-    <p class="lead fade" style="--d:.74s">At work I build backend automation in Python, and the layer that connects software to hardware. The model is part of Future Racing Tech, a race-engineering app I built on my own time.</p>
-    <div class="acts fade" style="--d:.86s">
-      <a class="btn" href="#project">See how it works</a>
-      <a class="btn ghost" href="mailto:idotal1299@gmail.com">Email me</a>
     </div>
   </div>
 </section>
 
-<section class="sec lapsec" aria-labelledby="h-lap">
+<section class="sec lapsec" id="lap-story" aria-labelledby="h-lap">
   <div class="wrap">
     <div class="sec-head rv">
       <h2 id="h-lap">On a real lap</h2>
@@ -364,6 +350,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
     <div class="score"><b><span data-count="0.04" data-dec="2">0.04</span><small>s</small></b><span class="t">typical error in the braking point</span></div>
   </div>
   <p class="note">On a lap of Barcelona the model never heard, measured against the car's own telemetry.</p>
+</section>
+
+<section class="sec wrap about" id="about" aria-labelledby="h-about">
+  <div class="about-panel rv">
+    <div class="about-head">
+      <h2 id="h-about">About me</h2>
+      <p class="intro">I like to own a problem from the first question to something that actually runs.</p>
+    </div>
+    <ul class="traits">
+      <li style="--c:var(--sky)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Ambitious</b><span class="t">On my own time I built a complete race-engineering app, solo, from live timing feeds to a model that hears the engine.</span></li>
+      <li style="--c:#8A5CF6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Creative</b><span class="t">The data I wanted sat in the teams' loggers, out of reach. So I taught a model to hear it in the sound of the engine.</span></li>
+      <li style="--c:#E8930C"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6"/><path d="M6 19l6-6 6 6"/></svg></span><b>A leader</b><span class="t">A commander in the Givati Brigade, leading and training a team of soldiers.</span></li>
+      <li style="--c:#1597D3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted</b><span class="t">Five years at the Prime Minister's Office, handling sensitive matters with discretion.</span></li>
+    </ul>
+  </div>
 </section>
 
 <section class="sec wrap" id="project" aria-labelledby="h-project">
@@ -466,7 +467,7 @@ onScroll();addEventListener('scroll',onScroll,{passive:true});addEventListener('
 var links=[].slice.call(document.querySelectorAll('.nav a')),IO='IntersectionObserver' in window;
 if(IO){
   new IntersectionObserver(function(es){top.classList.toggle('named',!es[0].isIntersecting);},{rootMargin:'-60px 0px 0px 0px'}).observe($('name'));
-  var seen={},ids=['project','experience','contact'];
+  var seen={},ids=['about','project','experience','contact'];
   var navIO=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
     var cur=null;ids.forEach(function(id){if(seen[id])cur=id;});
     links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'true':'false');});
@@ -688,46 +689,8 @@ if(IO){
 }else{stageVis=true;}
 addEventListener('resize',kick);
 
-/* ---------- the hero: 0:08 to 0:36 of the lap on a loop, with what the model heard drawn over it ---------- */
-var T0=8,T1=36;                                  /* the first two braking zones */
-var hStage=$('heroStage'),hVideo=$('heroV'),hCv=$('heroC'),hPlayBtn=$('heroPlay'),hSoundBtn=$('heroSound');
-var hPlaying=false,hUserPaused=false,hInView=true,hRaf=0;
-function heroT(){return clamp(hVideo.currentTime||0,T0,T1);}
-function heroKeep(){var t=hVideo.currentTime||0;if(t>=T1||t<T0-.3){try{hVideo.currentTime=T0;}catch(e){}}}
-function heroDraw(){var f=fit(hCv);f.ctx.clearRect(0,0,f.w,f.h);drawHud(f.ctx,f.w,f.h,heroT(),1,1);}
-function heroFrame(){hRaf=0;heroKeep();heroDraw();if(hPlaying&&hInView)hRaf=requestAnimationFrame(heroFrame);}
-function heroKick(){if(!hRaf)hRaf=requestAnimationFrame(heroFrame);}
-function heroUi(){
-  hPlayBtn.classList.toggle('is-on',hPlaying);hPlayBtn.setAttribute('aria-label',hPlaying?'Pause':'Play');hPlayBtn.lastElementChild.textContent=hPlaying?'Pause':'Play';
-  var on=!hVideo.muted;hSoundBtn.classList.toggle('is-on',on);hSoundBtn.setAttribute('aria-label',on?'Turn the sound off':'Turn the sound on');hSoundBtn.lastElementChild.textContent=on?'Sound on':'Sound off';
-}
-function heroPlay(byUser){
-  if(byUser)hUserPaused=false;
-  hPlaying=true;hStage.classList.add('started');heroUi();
-  var p;try{p=hVideo.play();}catch(e){p=null;}
-  if(p&&p.then)p.then(heroKick,function(err){
-    if(err&&err.name==='AbortError')return;
-    hPlaying=false;hStage.classList.remove('started');heroUi();heroKick();   /* autoplay refused: the Play button comes up */
-  });
-  heroKick();
-}
-function heroPause(byUser){if(byUser)hUserPaused=true;hPlaying=false;try{hVideo.pause();}catch(e){}heroUi();heroKick();}
-$('heroStart').addEventListener('click',function(){heroPlay(true);});
-hPlayBtn.addEventListener('click',function(){if(hPlaying)heroPause(true);else heroPlay(true);});
-hSoundBtn.addEventListener('click',function(){hVideo.muted=!hVideo.muted;if(!hVideo.muted&&!hPlaying)heroPlay(true);heroUi();});
-hVideo.addEventListener('seeked',heroKick);hVideo.addEventListener('loadeddata',heroKick);
-hVideo.addEventListener('timeupdate',heroKeep);hVideo.addEventListener('loadedmetadata',function(){heroKeep();heroKick();});
-if(reduce)hStage.classList.remove('started');                    /* reduced motion: nothing moves until asked */
-if(IO){
-  new IntersectionObserver(function(es){
-    hInView=es[0].isIntersecting;
-    if(hInView&&!hPlaying&&!hUserPaused&&!reduce)heroPlay(false);
-    else if(!hInView&&hPlaying){hPlaying=false;try{hVideo.pause();}catch(e){}heroUi();}
-  },{threshold:0}).observe(hStage);
-}else if(!reduce)heroPlay(false);
-addEventListener('resize',heroKick);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){kick();heroKick();});
-ui();draw(0);heroUi();heroDraw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){kick();});
+ui();draw(0);
 })();
 </script>
 </body>
