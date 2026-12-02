@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ido Tal Portfolio</title>
-<meta name="description" content="Ido Tal, backend automation developer. I love building software and motorsport. My personal project, Future Racing Tech, hears a driver's inputs in the sound of the engine, to learn why the fast drivers are fast.">
+<meta name="description" content="Ido Tal, backend automation developer. I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.">
 <meta property="og:title" content="Ido Tal Portfolio">
-<meta property="og:description" content="I love building software and motorsport. See Future Racing Tech, an app that hears a driver's throttle, brake and gear in the sound of the engine.">
+<meta property="og:description" content="I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://idotal1299.github.io/">
 <meta property="og:site_name" content="Ido Tal">
@@ -28,8 +28,9 @@
            only as throttle and brake.
    Type    One family, Archivo, at three widths: expanded and heavy for the name and headings, normal for
            reading, slightly condensed for instrument keys.
-   Layout  Left aligned, one column, in story order. The name spans the page. Dark is kept for screens:
-           the lap and the agents.
+   Layout  The name spans the page, with one claim and the portrait. Then the lap told step by step as
+           you scroll, the proof, about me, the project in short, experience and contact. The full
+           technical write-up lives on its own page, project.html.
    One loud thing: the lap. Everything around it stays quiet. */
 :root{
   --paper:#FBFBFC; --panel:#FFFFFF; --ink:#0C0D10; --text:#262A31; --graphite:#555B66; --mute:#6B7280;
@@ -71,7 +72,6 @@ button{font:inherit;color:inherit}
 .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--blue);transform:scaleX(0);transform-origin:0 50%}
 @media(max-width:520px){.nav a.opt{display:none}}
 @media(max-width:400px){.nav a.opt2{display:none}}
-
 /* hero: the name spans the page */
 .hero{padding-top:clamp(14px,2.6vw,34px)}
 .namebox{container-type:inline-size}
@@ -81,6 +81,10 @@ h1{color:var(--sky);font-stretch:125%;font-weight:850;letter-spacing:-.04em;line
 h1 .w{display:inline-block}
 .js h1 .w{transform:translateY(104%)}
 .js.go h1 .w{transform:none;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * 120ms)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:650;font-size:16px;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--blue-deep);color:#fff}
+.js .fade{opacity:0;transform:translateY(12px)}
+.js.go .fade{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.4s)}
 .hero-body{display:grid;grid-template-columns:minmax(0,1fr) clamp(210px,24vw,290px);grid-template-areas:"role pic" "text pic";grid-template-rows:auto 1fr;column-gap:clamp(24px,5vw,72px);margin-top:clamp(14px,2vw,26px)}
 .role{grid-area:role;font-size:clamp(17px,1.9vw,23px);font-weight:620;font-stretch:112%;color:var(--graphite)}
 .hero-text{grid-area:text}
@@ -90,41 +94,11 @@ h1 .w{display:inline-block}
 .js.go .portrait img{clip-path:inset(0 0 0 0);transition:clip-path 1.1s cubic-bezier(.2,.8,.2,1) .35s}
 .claim{margin-top:clamp(18px,2.6vw,34px);max-width:21em;font-size:clamp(25px,3.4vw,44px);line-height:1.12;font-weight:720;font-stretch:108%;letter-spacing:-.024em;text-wrap:balance}
 .lead{margin-top:clamp(14px,1.8vw,22px);max-width:35em;font-size:clamp(16.5px,1.4vw,18.5px);line-height:1.55;color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 24px;border:0;border-radius:11px;background:var(--blue);color:#fff;font-weight:650;font-size:16px;text-decoration:none;cursor:pointer;transition:background .15s}
-.btn:hover{background:var(--blue-deep);color:#fff}
-.js .fade{opacity:0;transform:translateY(12px)}
-.js.go .fade{opacity:1;transform:none;transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,.4s)}
 @media(max-width:700px){
   .hero-body{grid-template-columns:84px minmax(0,1fr);grid-template-areas:"pic role" "text text";column-gap:14px;align-items:center}
   .portrait img{border-radius:12px}
 }
-
-/* sections */
-.sec{padding-top:clamp(76px,11vw,150px)}
-.sec-head{max-width:46rem}
-.kick{display:block;font-size:15px;font-weight:650;color:var(--blue);margin-bottom:10px}
-h2{color:var(--sky);font-stretch:125%;font-weight:840;font-size:clamp(34px,5.6vw,68px);line-height:1;letter-spacing:-.03em}
-.sec-head .intro{margin-top:20px;font-size:clamp(17.5px,1.6vw,20.5px);line-height:1.5;color:var(--text);max-width:36em}
-
-/* story beats */
-.beat{margin-top:clamp(40px,5.4vw,72px);padding-top:clamp(20px,2.4vw,30px);border-top:1px solid var(--line)}
-.beat>*+*{margin-top:18px}
-.beat>.abc,.beat>.chain,.beat>.gate-grid,.beat>.agents,.beat>.scores{margin-top:26px}
-h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-height:1.12;letter-spacing:-.018em}
-.big{font-size:clamp(23px,3vw,38px);line-height:1.2;font-weight:640;letter-spacing:-.02em;max-width:24em}
-.body{max-width:40em;color:var(--text)}
-.note{font-size:14.5px;line-height:1.5;color:var(--graphite);max-width:48em}
-.note b{color:var(--ink);font-weight:680}
-
-
-/* A B C */
-.abc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
-.abc li{padding-top:14px;border-top:3px solid var(--blue)}
-.abc .l{display:block;font-stretch:125%;font-weight:840;font-size:clamp(34px,4vw,50px);line-height:1;color:var(--blue)}
-.abc b{display:block;margin-top:10px;font-size:19px;font-weight:720;line-height:1.25}
-.abc span.t{display:block;margin-top:6px;font-size:15.5px;line-height:1.5;color:var(--graphite);max-width:22em}
-@media(max-width:720px){.abc{grid-template-columns:minmax(0,1fr)}.abc li{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:8px}.abc .l{grid-row:span 2}.abc b{margin-top:2px}}
-
+.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(18px,2vw,26px)}
 /* the lap: steps on the left, the stage pinned on the right */
 .lap{padding-top:clamp(18px,2.4vw,30px)}
 .lap-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,60px)}
@@ -173,47 +147,17 @@ h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-heigh
   .credit{display:none}
   .lstep,.lstep:first-child,.lstep:last-child{min-height:52vh;justify-content:flex-start;padding-top:22px}
 }
-
-/* cards and the whole-lap graphs */
-.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:clamp(14px,2.2vw,26px)}
-.scrub-top{display:grid;grid-template-columns:clamp(240px,30%,340px) minmax(0,1fr);gap:clamp(16px,2.6vw,34px);align-items:center;margin-bottom:16px}
-.scrub-pic{width:100%;aspect-ratio:1000/584;border-radius:10px;background:var(--screen)}
-.scrub-side h4{font-size:17px;font-weight:720;line-height:1.3}
-.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13.5px;color:var(--graphite)}
-.key span{display:inline-flex;align-items:center;gap:7px}
-.key i{display:block;width:18px;height:3px;border-radius:2px}
-.readout{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 12px;margin-top:16px}
-.readout dt{font-size:12.5px;font-weight:650;font-stretch:92%;color:var(--graphite);white-space:nowrap}
-.readout dd{margin-top:1px;font-size:clamp(17px,1.9vw,23px);font-weight:740;font-stretch:106%;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
-.readout dd small{display:block;margin-top:2px;font-size:12.5px;font-weight:550;font-stretch:96%;color:var(--mute)}
-#lapchart{width:100%;height:clamp(300px,36vw,430px);cursor:ew-resize;touch-action:pan-y;border-radius:6px}
-.hint{margin-top:10px;font-size:13.5px;color:var(--mute)}
-@media(max-width:720px){
-  .scrub-top{grid-template-columns:minmax(0,1fr)}
-  .readout{grid-template-columns:repeat(3,minmax(0,1fr))}
-  #lapchart{height:290px}
-}
-
-/* tables */
-.tblwrap{overflow-x:auto}
-.tbl{width:100%;border-collapse:collapse;font-size:15.5px}
-.tbl th,.tbl td{text-align:left;padding:11px 16px 11px 0;border-bottom:1px solid var(--line);vertical-align:top}
-.tbl thead th{font-size:14px;font-weight:680;line-height:1.3;color:var(--ink);border-bottom:2px solid var(--ink);padding-bottom:10px;vertical-align:bottom}
-.tbl thead th small{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--graphite)}
-.tbl tbody th{font-weight:560;color:var(--graphite)}
-.tbl td{font-weight:720;font-variant-numeric:tabular-nums;white-space:nowrap}
-.deb td b{display:block;font-weight:740;font-size:17px;line-height:1.2}
-.deb td span{display:block;margin-top:1px;font-size:13.5px;font-weight:550;color:var(--mute)}
-.deb tbody th{font-weight:740;color:var(--blue);font-size:17px;width:3.2em}
-.deb{max-width:880px}
-.tests{max-width:620px}
-.key.above{margin:0 0 2px}
-.key.above b{font-weight:740;font-size:16px;color:var(--ink)}
-.key.above span+span{color:var(--mute)}
-@media(max-width:620px){.deb th,.deb td{padding-right:9px}.deb td b,.deb tbody th{font-size:15px}.deb td span{font-size:12px}.deb thead th{font-size:12.5px}.deb thead th small{font-size:11.5px}}
-.m-only{display:none}
-@media(max-width:720px){.tests thead th small{display:block}.tests tbody th{width:58%}.m-only{display:block}}
-
+/* the lap story, right under the hero */
+.sec.lapsec{padding-top:clamp(56px,8vw,104px)}
+/* sections */
+.sec{padding-top:clamp(76px,11vw,150px)}
+.sec-head{max-width:46rem}
+.kick{display:block;font-size:15px;font-weight:650;color:var(--blue);margin-bottom:10px}
+h2{color:var(--sky);font-stretch:125%;font-weight:840;font-size:clamp(34px,5.6vw,68px);line-height:1;letter-spacing:-.03em}
+.sec-head .intro{margin-top:20px;font-size:clamp(17.5px,1.6vw,20.5px);line-height:1.5;color:var(--text);max-width:36em}
+h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-height:1.12;letter-spacing:-.018em}
+.note{font-size:14.5px;line-height:1.5;color:var(--graphite);max-width:48em}
+.note b{color:var(--ink);font-weight:680}
 /* scores */
 .scores{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line)}
 .score{padding:20px 18px 6px 0}
@@ -222,78 +166,29 @@ h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-heigh
 .score b small{font-size:.4em;font-weight:700;letter-spacing:0;margin-left:.12em}
 .score span.t{display:block;margin-top:9px;font-size:14.5px;line-height:1.4;color:var(--graphite);max-width:15em}
 @media(max-width:820px){.scores{grid-template-columns:repeat(2,minmax(0,1fr))}.score:nth-child(3){padding-left:0;border-left:0}.score:nth-child(n+3){border-top:1px solid var(--line)}}
-
-/* how it works: the chain */
-.chain{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:hidden}
-.chain::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
-.chain::after{content:"";position:absolute;top:7px;left:0;width:110px;height:2px;background:linear-gradient(90deg,transparent,var(--blue),transparent);animation:run 3.8s linear infinite}
-@keyframes run{from{transform:translateX(-110px)}to{transform:translateX(1200px)}}
-.chain li{position:relative;padding:30px 20px 0 0}
-.chain li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--paper);border:3px solid var(--blue);z-index:1}
-.chain b{display:block;font-size:18px;font-weight:740;line-height:1.2}
-.chain em{display:block;margin-top:4px;font-style:normal;font-size:13.5px;font-weight:650;color:var(--blue)}
-.chain span.t{display:block;margin-top:8px;font-size:14.5px;line-height:1.5;color:var(--graphite)}
-@media(max-width:900px){
-  .chain{grid-template-columns:minmax(0,1fr)}
-  .chain::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}
-  .chain::after{display:none}
-  .chain li{padding:0 0 22px 34px}
+/* the proof: three numbers under the hero */
+.proof{padding-top:clamp(56px,8vw,104px)}
+.scores.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.proof .note{margin-top:14px}
+@media(max-width:820px){.scores.three .score:nth-child(3){padding-left:18px;border-left:1px solid var(--line);border-top:0}}
+@media(max-width:620px){
+  .scores.three{grid-template-columns:minmax(0,1fr)}
+  .scores.three .score,.scores.three .score:nth-child(3){display:grid;grid-template-columns:minmax(0,7.6em) minmax(0,1fr);align-items:center;gap:16px;padding:16px 0;border-left:0;border-top:1px solid var(--line)}
+  .scores.three .score:first-child{border-top:0}
+  .scores.three .score span.t{margin-top:0}
 }
-.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px);background:var(--tint);border-radius:var(--r);padding:clamp(8px,1.4vw,14px) clamp(16px,2.4vw,28px)}
-.facts div{display:grid;grid-template-columns:minmax(0,7.2em) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #D6E0FB}
-.facts div:nth-last-child(-n+2){border-bottom:0}
-.facts dt{font-size:14px;font-weight:680;color:var(--blue-deep)}
-.facts dd{font-size:15px;line-height:1.45;color:var(--text)}
-@media(max-width:760px){.facts{grid-template-columns:minmax(0,1fr)}.facts div:nth-last-child(2){border-bottom:1px solid #D6E0FB}}
 
-/* the app */
-.shots{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
-.shot img{width:100%;height:auto;border-radius:12px;border:1px solid #1c2338;background:#0d0f14}
-.shot figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--mute)}
-@media(max-width:760px){.shots{grid-template-columns:minmax(0,1fr)}}
-.does{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
-.does li{padding:16px 0;border-top:1px solid var(--line)}
-.does b{display:block;font-size:17px;font-weight:720}
-.does span{display:block;margin-top:4px;font-size:15px;line-height:1.5;color:var(--graphite)}
-@media(max-width:900px){.does{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.does{grid-template-columns:minmax(0,1fr)}}
-.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
-.pipe li{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:650}
-.pipe li span{padding:7px 12px;border-radius:9px;background:var(--tint);color:var(--blue-deep)}
-.pipe li:not(:last-child)::after{content:"";width:14px;height:2px;background:var(--blue);border-radius:2px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font-size:13.5px;font-weight:600;color:var(--graphite);padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
-
-/* how I build */
-.gate-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start}
-@media(max-width:860px){.gate-grid{grid-template-columns:minmax(0,1fr)}}
-.gate{counter-reset:g}
-.gate li{counter-increment:g;display:grid;grid-template-columns:30px minmax(0,1fr) auto;align-items:baseline;column-gap:12px;padding:13px 0;border-top:1px solid var(--line)}
-.gate li:last-child{border-bottom:1px solid var(--line)}
-.gate li::before{content:counter(g);font-size:14px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
-.gate b{display:block;font-size:16.5px;font-weight:700;line-height:1.3}
-.gate .d{display:block;font-size:14.5px;line-height:1.45;color:var(--graphite)}
-.gate .who{font-size:13px;font-weight:680;color:var(--blue-deep);background:var(--tint);padding:3px 10px;border-radius:20px;white-space:nowrap}
-.js .gate.rv li{opacity:0;transform:translateX(-10px)}
-.js .gate.rv.in li{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease;transition-delay:calc(var(--k) * 80ms)}
-.rules li{padding:0 0 18px}
-.rules b{display:block;font-size:19px;font-weight:740;line-height:1.25;letter-spacing:-.01em}
-.rules span{display:block;margin-top:3px;font-size:15px;line-height:1.5;color:var(--graphite)}
-.agents{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-@media(max-width:900px){.agents{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:580px){.agents{grid-template-columns:minmax(0,1fr)}}
-.agent{--c:#6EA0FF;position:relative;overflow:hidden;border-radius:var(--r);padding:clamp(20px,2.2vw,28px) clamp(20px,2.2vw,28px) clamp(24px,2.4vw,32px);background:var(--screen);color:var(--screen-ink);border:1px solid var(--screen-line)}
-.agent::before{content:"";position:absolute;width:440px;height:440px;left:var(--mx,84%);top:var(--my,-14%);transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 36%,transparent),transparent);pointer-events:none;transition:left .25s ease-out,top .25s ease-out}
-.agent>*{position:relative}
-.agent .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;background:rgba(255,255,255,.08);background:color-mix(in srgb,var(--c) 20%,transparent)}
-.agent .ic svg{width:22px;height:22px;fill:none;stroke:var(--c);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.agent .verb{font-size:13.5px;font-weight:700;color:var(--c)}
-.agent h4{margin-top:3px;color:#fff;font-stretch:118%;font-weight:780;font-size:clamp(21px,2.1vw,25px);line-height:1.15;letter-spacing:-.015em}
-.agent p{margin-top:10px;font-size:14.5px;line-height:1.52;color:var(--screen-mute)}
-.agent .pulse{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.07);overflow:hidden}
-.agent .pulse i{position:absolute;top:0;left:0;width:40%;height:100%;background:linear-gradient(90deg,transparent,var(--c),transparent);transform:translateX(-100%);animation:pulse 6.6s linear infinite;animation-delay:calc(var(--k) * 1.1s)}
-@keyframes pulse{0%{transform:translateX(-100%)}16.6%{transform:translateX(250%)}100%{transform:translateX(250%)}}
-
+/* the project in short */
+.pj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,4vw,56px);margin-top:clamp(30px,4vw,48px)}
+.pj>div{padding-top:16px;border-top:3px solid var(--blue)}
+.pj p{margin-top:10px;color:var(--text);max-width:34em}
+.pj .chips{margin-top:16px}
+.pj-more{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(22px,4vw,56px);align-items:start;margin-top:clamp(30px,4vw,48px)}
+.howbuild{padding:clamp(16px,2vw,22px) clamp(18px,2.4vw,26px);border-radius:var(--r);background:var(--tint);color:var(--text);max-width:60em;font-size:16px;line-height:1.55}
+.howbuild b{color:var(--ink);font-weight:700}
+.more{margin-top:clamp(22px,3vw,30px)}
+@media(max-width:760px){.pj{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.pj-more{grid-template-columns:minmax(0,1fr)}}
 /* about me */
 .about{padding-top:clamp(44px,6.4vw,88px)}
 .about-panel{background:var(--lav);border-radius:calc(var(--r) + 8px);padding:clamp(24px,4.2vw,56px)}
@@ -309,7 +204,10 @@ h3{font-stretch:118%;font-weight:780;font-size:clamp(21px,2.3vw,28px);line-heigh
 .about .off b{font-weight:720;color:var(--ink)}
 @media(max-width:960px){.about-head{grid-template-columns:minmax(0,1fr)}.traits{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.traits{grid-template-columns:minmax(0,1fr)}.traits li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px}.traits .ic{grid-row:span 2}.traits b{margin-top:0;align-self:center}}
-
+.shot img{width:100%;height:auto;border-radius:12px;border:1px solid #1c2338;background:#0d0f14}
+.shot figcaption{margin-top:9px;font-size:13.5px;line-height:1.45;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13.5px;font-weight:600;color:var(--graphite);padding:6px 12px;border:1px solid var(--line);border-radius:20px;background:var(--panel)}
 /* experience */
 .tl{margin-top:clamp(24px,3.4vw,40px)}
 .tl .item{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:clamp(16px,4vw,64px);padding:clamp(20px,2.6vw,30px) 0;border-top:1px solid var(--line)}
@@ -330,15 +228,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
 /* reveal */
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .js .rv.in{opacity:1;transform:none}
-
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js h1 .w,.js .fade,.js .rv,.js .gate.rv li{opacity:1 !important;transform:none !important;transition:none !important}
+  .js h1 .w,.js .fade,.js .rv{opacity:1 !important;transform:none !important;transition:none !important}
   .js .portrait img{clip-path:none !important;transition:none !important}
-  .chain::after{display:none}
   .cbtn.nudge{animation:none}
-  .agent .pulse i{animation:none !important}
-  .lstep{transition:none}
 }
 </style>
 </head>
@@ -350,7 +244,6 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
     <nav class="nav" aria-label="Sections">
       <a href="#about">About</a>
       <a href="#project">Project</a>
-      <a href="#build" class="opt2">How I build</a>
       <a href="#experience" class="opt">Experience</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -366,54 +259,21 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
     <p class="role fade" style="--d:.5s">Backend automation developer</p>
     <figure class="portrait"><img src="ido.jpg" width="760" height="950" alt="Ido Tal"></figure>
     <div class="hero-text">
-      <p class="claim fade" style="--d:.62s">I love building software and motorsport. My personal project is where they meet.</p>
-      <p class="lead fade" style="--d:.74s">At work I build automation for the backend: Python tools that replace manual steps, and the layer that connects software to hardware. On my own time I built Future Racing Tech, a race-engineering app that hears a driver's throttle, brake and gear in the sound of the engine.</p>
+      <p class="claim fade" style="--d:.62s">I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.</p>
+      <p class="lead fade" style="--d:.74s">At work I build backend automation in Python, and the layer that connects software to hardware. The model is part of Future Racing Tech, a race-engineering app I built on my own time.</p>
+      <div class="acts fade" style="--d:.86s">
+        <a class="btn" href="#lap-story">See how it works</a>
+        <a class="btn ghost" href="mailto:idotal1299@gmail.com">Email me</a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="sec wrap about" id="about" aria-labelledby="h-about">
-  <div class="about-panel rv">
-    <div class="about-head">
-      <h2 id="h-about">About me</h2>
-      <p class="intro">I like to own a problem from the first question to something that actually runs. When the answer I want isn't out there, I find a way to build it.</p>
-    </div>
-    <ul class="traits">
-      <li style="--c:var(--sky)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Ambitious</b><span class="t">I set myself big goals: on my own time I built a complete race-engineering app, solo, from live timing feeds to a model that hears the engine.</span></li>
-      <li style="--c:#8A5CF6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Creative</b><span class="t">The data I wanted sat in the teams' loggers, out of reach. So I taught a model to hear it in the sound of the engine.</span></li>
-      <li style="--c:#E8930C"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6"/><path d="M6 19l6-6 6 6"/></svg></span><b>A leader</b><span class="t">A commander in the Givati Brigade. I led and trained a team of soldiers through three years of combat service.</span></li>
-      <li style="--c:#1597D3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted</b><span class="t">Five years at the Prime Minister's Office, handling sensitive domestic and international matters with discretion.</span></li>
-    </ul>
-    <p class="off"><b>Off the clock:</b> motorsport and sim racing.</p>
-  </div>
-</section>
-
-<section class="sec" id="project" aria-labelledby="h-project">
+<section class="sec lapsec" id="lap-story" aria-labelledby="h-lap">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="kick">Personal project</span>
-      <h2 id="h-project">Future Racing Tech</h2>
-      <p class="intro">A race-engineering app I designed and built on my own time. It follows a race live, and it reads a driver's inputs from nothing but the sound of the engine.</p>
-    </div>
-
-    <div class="beat rv">
-      <h3>The question</h3>
-      <p class="big">I wanted to know exactly what a racing driver does with the pedals and the gears, and why the fast ones are faster.</p>
-      <p class="body">That data sits in the teams' loggers, and I have no direct access to it. What I can get is onboard video, and some onboards show the car's telemetry on screen.</p>
-    </div>
-
-    <div class="beat rv">
-      <h3>My answer</h3>
-      <ol class="abc">
-        <li><span class="l" aria-hidden="true">A</span><b>Onboards that show data</b><span class="t">Some teams draw the car's telemetry on the onboard picture. I read it off the screen.</span></li>
-        <li><span class="l" aria-hidden="true">B</span><b>A model learns to listen</b><span class="t">Trained on those, it hears RPM, gear, speed, throttle and brake in the engine note alone.</span></li>
-        <li><span class="l" aria-hidden="true">C</span><b>Hear what was never shown</b><span class="t">It reads the same car's onboards that show no telemetry, so I can compare drivers and see where the fast ones gain.</span></li>
-      </ol>
-    </div>
-
-    <div class="beat rv">
-      <h3>On a real lap</h3>
-      <p class="body">One lap of Barcelona in a Mercedes-AMG GT3. Scroll through it.</p>
+      <h2 id="h-lap">On a real lap</h2>
+      <p class="intro">One lap of Barcelona in a Mercedes-AMG GT3. Scroll through it.</p>
     </div>
   </div>
 
@@ -481,195 +341,57 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--mute);fo
       </div>
     </div>
   </div>
+</section>
 
-  <div class="wrap">
-    <div class="beat rv">
-      <h3>The whole lap</h3>
-      <div class="card">
-        <div class="scrub-top">
-          <canvas id="scrubPic" class="scrub-pic" aria-hidden="true"></canvas>
-          <div class="scrub-side">
-            <h4>Heard by the model, against the car's own telemetry</h4>
-            <div class="key"><span><i style="background:var(--blue)"></i>Heard by the model</span><span><i style="background:var(--car)"></i>The car's telemetry, read from the screen</span></div>
-            <dl class="readout">
-              <div><dt>Lap time</dt><dd id="r-t">0:12.2</dd></div>
-              <div><dt>RPM</dt><dd><span id="r-rpm">0</span><small id="r-rpm-c">car 0</small></dd></div>
-              <div><dt>Gear</dt><dd><span id="r-gear">0</span><small id="r-gear-c">car 0</small></dd></div>
-              <div><dt>Speed, km/h</dt><dd><span id="r-speed">0</span><small id="r-speed-c">car 0</small></dd></div>
-              <div><dt>Throttle</dt><dd><span id="r-thr">0%</span><small id="r-thr-c">car 0%</small></dd></div>
-              <div><dt>Brake</dt><dd><span id="r-brk">0%</span><small id="r-brk-c">car 0%</small></dd></div>
-            </dl>
-          </div>
-        </div>
-        <canvas id="lapchart" tabindex="0" role="slider" aria-label="Moment in the lap" aria-valuemin="0" aria-valuemax="104" aria-valuenow="12" aria-valuetext=""></canvas>
-        <p class="hint">Move across the graphs to read any moment of the lap. On a phone, drag.</p>
-      </div>
-      <p class="note">Where the car's telemetry could not be read from the screen, the grey line stops.</p>
-    </div>
+<section class="proof wrap" aria-label="How close the model gets">
+  <div class="scores three" id="scores">
+    <div class="score"><b><span data-count="99.4" data-dec="1">99.4</span><small>%</small></b><span class="t">of the lap in the right gear</span></div>
+    <div class="score"><b><span data-count="1.2" data-dec="1">1.2</span><small>km/h</small></b><span class="t">average error in speed</span></div>
+    <div class="score"><b><span data-count="0.04" data-dec="2">0.04</span><small>s</small></b><span class="t">typical error in the braking point</span></div>
+  </div>
+  <p class="note">On a lap of Barcelona the model never heard, measured against the car's own telemetry.</p>
+</section>
 
-    <div class="beat rv">
-      <h3>What the sound tells</h3>
-      <p class="big">Where he braked, how fast he arrived, how slow he got, which gear, and when he was back on full throttle. For every braking zone of the lap.</p>
-      <p class="key above"><span><b>262</b> heard by the model</span><span>260 the car's own telemetry</span></p>
-      <div class="tblwrap">
-        <table class="tbl deb">
-          <caption class="sr">The lap, braking zone by braking zone: what the model heard, with the car's own telemetry beneath each value</caption>
-          <thead>
-            <tr><th scope="col">Zone</th><th scope="col">Brakes at<small>lap time</small></th><th scope="col">From<small>km/h</small></th><th scope="col">Slowest<small>km/h</small></th><th scope="col">Gear<small>lowest</small></th><th scope="col">Full throttle<small>after braking</small></th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">1</th><td><b>0:10.74</b><span>0:10.79</span></td><td><b>262</b><span>260</span></td><td><b>109</b><span>107</span></td><td><b>2</b><span>2</span></td><td><b>5.0 s</b><span>4.8 s</span></td></tr>
-            <tr><th scope="row">2</th><td><b>0:30.36</b><span>0:30.42</span></td><td><b>220</b><span>217</span></td><td><b>108</b><span>106</span></td><td><b>2</b><span>2</span></td><td><b>5.2 s</b><span>5.0 s</span></td></tr>
-            <tr><th scope="row">3</th><td><b>0:40.38</b><span>0:40.42</span></td><td><b>184</b><span>183</span></td><td><b>82</b><span>80</span></td><td><b>2</b><span>2</span></td><td><b>5.4 s</b><span>5.5 s</span></td></tr>
-            <tr><th scope="row">4</th><td><b>0:51.68</b><span>0:51.69</span></td><td><b>199</b><span>197</span></td><td><b>119</b><span>116</span></td><td><b>3</b><span>3</span></td><td><b>4.8 s</b><span>3.9 s</span></td></tr>
-            <tr><th scope="row">5</th><td><b>1:10.68</b><span>1:10.68</span></td><td><b>227</b><span>229</span></td><td><b>81</b><span>77</span></td><td><b>2</b><span>2</span></td><td><b>6.4 s</b><span>6.0 s</span></td></tr>
-            <tr><th scope="row">6</th><td><b>1:19.90</b><span>1:19.88</span></td><td><b>152</b><span>156</span></td><td><b>96</b><span>94</span></td><td><b>2</b><span>2</span></td><td><b>4.8 s</b><span>4.5 s</span></td></tr>
-            <tr><th scope="row">7</th><td><b>1:32.78</b><span>1:32.68</span></td><td><b>202</b><span>205</span></td><td><b>166</b><span>164</span></td><td><b>4</b><span>4</span></td><td><b>3.3 s</b><span>3.2 s</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="scores" id="scores">
-        <div class="score"><b><span data-count="0.04" data-dec="2">0.04</span><small>s</small></b><span class="t">typical error in the braking point</span></div>
-        <div class="score"><b><span data-count="1.2" data-dec="1">1.2</span><small>km/h</small></b><span class="t">average error in speed</span></div>
-        <div class="score"><b><span data-count="99.4" data-dec="1">99.4</span><small>%</small></b><span class="t">of the lap in the right gear</span></div>
-        <div class="score"><b><span data-count="3.7" data-dec="1">3.7</span><small>of 100</small></b><span class="t">average error on the throttle pedal</span></div>
-      </div>
+<section class="sec wrap about" id="about" aria-labelledby="h-about">
+  <div class="about-panel rv">
+    <div class="about-head">
+      <h2 id="h-about">About me</h2>
+      <p class="intro">I like to own a problem from the first question to something that actually runs.</p>
     </div>
-
-    <div class="beat rv">
-      <h3>How it works</h3>
-      <p class="body">Signal processing and the physics of the car do most of the work. A small neural network hears the rest.</p>
-      <ol class="chain">
-        <li><b>Sound</b><em>16 kHz, 50 frames a second</em><span class="t">The audio track of the onboard, split into its frequencies.</span></li>
-        <li><b>RPM</b><em>Order tracking, Viterbi</em><span class="t">An engine sings at fixed multiples of its speed. For every possible RPM the model checks how well this car's 77 tones fit the sound, then keeps the smoothest path through the lap.</span></li>
-        <li><b>Gear</b><em>Dynamic programming</em><span class="t">How fast the revs climb pins down the gear: second pulls them up several times faster than fifth. At a shift the revs jump but road speed cannot, which ties each gear to the next.</span></li>
-        <li><b>Speed and pedals</b><em>Longitudinal physics</em><span class="t">Revs times gearing give speed. How fast the car gains or loses it, against what this car can do in that gear, gives a first estimate of throttle and brake.</span></li>
-        <li><b>A small network</b><em>About 1,000 weights</em><span class="t">Pedal travel is not proportional to acceleration. But an engine under load sounds different from one coasting at the same revs. The network hears that and corrects the two pedals.</span></li>
-      </ol>
-      <dl class="facts">
-        <div><dt>Network</dt><dd>Feed-forward. 60 inputs, one hidden layer of 16 tanh units, two sigmoid outputs: throttle and brake. 1,010 weights in all.</dd></div>
-        <div><dt>It listens to</dt><dd>Loudness in six frequency bands and of the engine's four loudest tones, with the revs, gear and acceleration from the earlier steps, up to 0.4 s before and after each moment.</dd></div>
-        <div><dt>Training</dt><dd>Full-batch Adam, 3,000 steps, mean squared error. Written in plain NumPy, backpropagation included. No ML framework.</dd></div>
-        <div><dt>Labels</dt><dd>The car's own telemetry, read off the screen of onboard videos by another part of the app. Readings that contradict themselves are dropped.</dd></div>
-        <div><dt>Per car</dt><dd>Each car gets a profile: gearing, engine note, thrust, drag, braking and the network's weights, all measured from its onboards.</dd></div>
-        <div><dt>Output</dt><dd>RPM, gear, speed, throttle and brake, 50 times a second.</dd></div>
-      </dl>
-    </div>
-
-    <div class="beat rv">
-      <h3>Tested on a lap it never heard</h3>
-      <p class="body">The model evolved over 7.2 hours of onboards from three drivers; the version below was fitted to this car on 17 minutes.</p>
-      <div class="tblwrap">
-        <table class="tbl tests">
-          <thead>
-            <tr><th scope="col"><span class="sr">Measure</span></th><th scope="col">Barcelona lap</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Braking point, typical error</th><td>0.04 s</td></tr>
-            <tr><th scope="row">Braking zones found</th><td>7 of 7</td></tr>
-            <tr><th scope="row">Speed, average error</th><td>1.2 km/h</td></tr>
-            <tr><th scope="row">Gear correct</th><td>99.4%</td></tr>
-            <tr><th scope="row">Throttle, average error</th><td>3.7 of 100</td></tr>
-            <tr><th scope="row">Brake, average error</th><td>0.9 of 100</td></tr>
-            <tr><th scope="row">RPM within 3% of the car's</th><td>97.4%</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="note"><b>What the network adds:</b> on this lap, physics alone misses the throttle by 9.0 of 100 and the brake by 1.6. With the network they are 3.7 and 0.9.</p>
-    </div>
-
-    <div class="beat rv">
-      <h3>The app around it</h3>
-      <p class="body">The model is one tool in a larger app. These are screenshots of it.</p>
-      <div class="shots">
-        <figure class="shot"><img src="app-dashboard.webp" width="1400" height="548" loading="lazy" alt="The Future Racing Tech dashboard. Eleven modules are listed, among them live tracking, race engineer, telemetry, video telemetry, racing line, sound telemetry and machine learning."><figcaption>The dashboard, with its eleven modules.</figcaption></figure>
-        <figure class="shot"><img src="app-compare.webp" width="1410" height="772" loading="lazy" alt="Lap comparison in the app. Lap 14 against lap 10, 0.557 seconds slower, with the corners where time was lost and graphs of speed, throttle and brake."><figcaption>Two of my own sim laps compared. The app says where the time went, corner by corner.</figcaption></figure>
-      </div>
-      <ul class="does">
-        <li><b>Live timing</b><span>Follows a race from seven live timing feeds, each with its own protocol, in one table that moves as the race does.</span></li>
-        <li><b>Alerts</b><span>Detects what matters, like a pit stop, a position change or a pace trend, and sends it to Telegram.</span></li>
-        <li><b>Race engineer</b><span>A rules-based engineer plans stints and fuel before the race, and advises on the pit window during it.</span></li>
-        <li><b>Video telemetry</b><span>Reads the telemetry shown on screen in an onboard video or a live stream, and turns it into lap graphs.</span></li>
-        <li><b>Racing line</b><span>Measures where the car runs on the track, from the onboard video.</span></li>
-        <li><b>Lap logger</b><span>A Windows program that records every sim lap at 60 samples a second, for comparing laps corner by corner.</span></li>
-      </ul>
-      <ol class="pipe" aria-label="How live data moves through the app">
-        <li><span>Provider</span></li><li><span>Decoder</span></li><li><span>State store</span></li><li><span>Event detector</span></li><li><span>Notifiers</span></li><li><span>Browser</span></li>
-      </ol>
-      <p class="note">Live data moves one way through strict layers. State lives in one place, events come from a function with no memory, and a new feed, alert or notifier is added as a new class with the core left untouched. By default the app answers only to the machine it runs on, and its secrets stay out of the code.</p>
-      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">asyncio</span><span class="chip">Server-Sent Events</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">OpenCV</span></div>
-    </div>
+    <ul class="traits">
+      <li style="--c:var(--sky)"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span><b>Ambitious</b><span class="t">On my own time I built a complete race-engineering app, solo, from live timing feeds to a model that hears the engine.</span></li>
+      <li style="--c:#8A5CF6"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z"/></svg></span><b>Creative</b><span class="t">The data I wanted sat in the teams' loggers, out of reach. So I taught a model to hear it in the sound of the engine.</span></li>
+      <li style="--c:#E8930C"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12l6-6 6 6"/><path d="M6 19l6-6 6 6"/></svg></span><b>A leader</b><span class="t">A commander in the Givati Brigade, leading and training a team of soldiers.</span></li>
+      <li style="--c:#1597D3"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.3-7 10-4-1.7-7-5.4-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span><b>Trusted</b><span class="t">Five years at the Prime Minister's Office, handling sensitive matters with discretion.</span></li>
+    </ul>
   </div>
 </section>
 
-<section class="sec wrap" id="build" aria-labelledby="h-build">
+<section class="sec wrap" id="project" aria-labelledby="h-project">
   <div class="sec-head rv">
-    <h2 id="h-build">How I build</h2>
-    <p class="intro">I work with a team of AI agents that I set up, each with one job. I plan with them and approve every plan. Nothing ships until it has passed the gate.</p>
+    <span class="kick">Personal project</span>
+    <h2 id="h-project">Future Racing Tech</h2>
+    <p class="intro">A race-engineering app I designed and built on my own time. It follows a race live, and it reads a driver's inputs from the sound of the engine.</p>
   </div>
-
-  <div class="beat">
-    <h3>The gate every feature of Future Racing Tech passes</h3>
-    <div class="gate-grid">
-      <ol class="gate rv">
-        <li style="--k:0"><div><b>Search and plan</b><span class="d">What already exists to reuse, where the change plugs in, the acceptance criteria.</span></div><span class="who">Architect</span></li>
-        <li style="--k:1"><div><b>Design spec</b><span class="d">Written against the app's design system.</span></div><span class="who">Designer</span></li>
-        <li style="--k:2"><div><b>Build</b><span class="d">With tests for the logic.</span></div><span class="who">Builder</span></li>
-        <li style="--k:3"><div><b>QA</b><span class="d">Every acceptance criterion, the test suite, the project's rules.</span></div><span class="who">QA</span></li>
-        <li style="--k:4"><div><b>Design review</b><span class="d">In the running app, typography included.</span></div><span class="who">Designer</span></li>
-        <li style="--k:5"><div><b>Real-data proof</b><span class="d">On my own sessions, with a sweep of every page the feature touched.</span></div><span class="who">QA</span></li>
-        <li style="--k:6"><div><b>Bench check</b><span class="d">Against the professional tool the feature has to match.</span></div></li>
-      </ol>
-      <ul class="rules rv">
-        <li><b>One feature at a time.</b><span>A feature is done only when it has passed the gate. Then the next one starts.</span></li>
-        <li><b>Real data only.</b><span>No filled or estimated values. A gap is shown as a gap.</span></li>
-        <li><b>Match the best tool, then add to it.</b><span>Every feature names the professional tool it has to match, and what mine adds.</span></li>
-        <li><b>Nothing is built before I approve the plan.</b><span>The architect plans, then stops and waits.</span></li>
-      </ul>
+  <div class="pj rv">
+    <div>
+      <h3>The model</h3>
+      <p>Signal processing and the car's physics find the RPM, gear and speed, and a first estimate of the pedals. A small neural network of 1,010 weights, written in plain NumPy with no ML framework, corrects the throttle and brake.</p>
+      <p>It learns from onboard videos that show the car's telemetry on screen, then reads the ones that show none.</p>
+    </div>
+    <div>
+      <h3>The backend</h3>
+      <p>The app follows a race live from seven timing feeds, each with its own protocol, in one table. It spots pit stops, position changes and pace trends, and sends them to Telegram.</p>
+      <p>Live data moves one way through strict layers. A new feed, alert or notifier is added as a new class, with the core left untouched.</p>
+      <div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">asyncio</span><span class="chip">Server-Sent Events</span><span class="chip">NumPy</span><span class="chip">SciPy</span><span class="chip">OpenCV</span></div>
     </div>
   </div>
-
-  <div class="beat">
-    <h3>The agents</h3>
-    <div class="agents rv">
-      <article class="agent" style="--c:#F2B84B;--k:0">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg></div>
-        <div class="verb">Plans</div><h4>Architect</h4>
-        <p>Searches the code for what already exists before anything new is written. Plans every change as an extension of the system, then stops and waits for my approval.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
-      <article class="agent" style="--c:#B79CFF;--k:1">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 9h18M9 21h6M12 17v4"/></svg></div>
-        <div class="verb">Designs</div><h4>Designer</h4>
-        <p>Writes the design spec before the build, then reviews the result in the running app. A separate design director owns the design system and changes it only with my yes.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
-      <article class="agent" style="--c:#5CC8FF;--k:2">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></svg></div>
-        <div class="verb">Builds</div><h4>Builder</h4>
-        <p>Turns the approved plan into code, one feature at a time, with tests for the logic.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
-      <article class="agent" style="--c:#3DDC84;--k:3">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
-        <div class="verb">Tests</div><h4>QA</h4>
-        <p>Checks every acceptance criterion, the test suite and the project's rules. A second pass drives every page in a real browser and files what it finds as bugs, by severity.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
-      <article class="agent" style="--c:#FF646A;--k:4">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></div>
-        <div class="verb">Attacks</div><h4>Red team</h4>
-        <p>Attacks AI agents the way a real adversary would. It looks for the places where an agent can be manipulated, or made to follow instructions it should not trust.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
-      <article class="agent" style="--c:#6EA0FF;--k:5">
-        <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3.5v6c0 4-3.4 7-8 8.5-4.6-1.5-8-4.5-8-8.5v-6z"/><path d="M9 12l2.2 2.2L15.2 10"/></svg></div>
-        <div class="verb">Defends</div><h4>Blue team</h4>
-        <p>Hardens agents against those attacks: least privilege, every input treated as untrusted, and a dangerous action stopped before it runs.</p>
-        <span class="pulse" aria-hidden="true"><i></i></span>
-      </article>
+  <div class="pj-more rv">
+    <figure class="shot"><img src="app-dashboard.webp" width="1400" height="548" loading="lazy" alt="The Future Racing Tech dashboard. Eleven modules are listed, among them live tracking, race engineer, telemetry, video telemetry, racing line, sound telemetry and machine learning."><figcaption>The app's dashboard: eleven modules, from live timing to sound telemetry.</figcaption></figure>
+    <div>
+      <p class="howbuild"><b>How I build:</b> with a team of AI agents I set up, each with one job. I approve every plan, and a feature ships only after it passes its tests, QA in a real browser and a check on my own data. About 70,000 lines of Python and JavaScript, with more than 80 automated tests.</p>
+      <p class="more"><a class="btn" href="project.html">Read the full technical write-up<span aria-hidden="true">&nbsp;&rarr;</span></a></p>
     </div>
-    <p class="note rv">Around the agents sit written playbooks for the jobs that repeat: adding a feature at the right extension point, debugging by symptom, refactoring safely, and checking that a change cannot block the real-time path. More than 80 automated tests back them up. The codebase is about 70,000 lines: 50,000 of Python and 20,000 of JavaScript.</p>
   </div>
 </section>
 
@@ -745,7 +467,7 @@ onScroll();addEventListener('scroll',onScroll,{passive:true});addEventListener('
 var links=[].slice.call(document.querySelectorAll('.nav a')),IO='IntersectionObserver' in window;
 if(IO){
   new IntersectionObserver(function(es){top.classList.toggle('named',!es[0].isIntersecting);},{rootMargin:'-60px 0px 0px 0px'}).observe($('name'));
-  var seen={},ids=['about','project','build','experience','contact'];
+  var seen={},ids=['about','project','experience','contact'];
   var navIO=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id]=e.isIntersecting;});
     var cur=null;ids.forEach(function(id){if(seen[id])cur=id;});
     links.forEach(function(a){a.setAttribute('aria-current',a.getAttribute('href')==='#'+cur?'true':'false');});
@@ -764,12 +486,6 @@ if(IO&&!reduce){
   cio.observe(sc);
 }else{rv.forEach(function(el){el.classList.add('in');});}
 
-/* ---------- agents: the glow follows the pointer ---------- */
-[].forEach.call(document.querySelectorAll('.agent'),function(a){
-  a.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;var r=a.getBoundingClientRect();a.style.setProperty('--mx',(e.clientX-r.left)+'px');a.style.setProperty('--my',(e.clientY-r.top)+'px');});
-  a.addEventListener('pointerleave',function(){a.style.removeProperty('--mx');a.style.removeProperty('--my');});
-});
-
 /* ---------- copy the address ---------- */
 $('copyMail').addEventListener('click',function(){
   var b=this,done=function(ok){b.textContent=ok?'Address copied':'Select the address to copy it';setTimeout(function(){b.textContent='Copy address';},2400);};
@@ -785,7 +501,7 @@ function envMax(t0,t1){var a=Math.max(0,Math.floor(t0*100)),b=Math.min(ENV.lengt
 
 /* ---------- pictures used by the canvases: the lap's frame strip and its spectrogram ---------- */
 var FR={cols:10,w:320,h:187,n:104},frames=new Image(),framesOK=false,spec=new Image(),specOK=false;
-frames.onload=function(){framesOK=true;drawPic();kick();};
+frames.onload=function(){framesOK=true;kick();};
 spec.onload=function(){specOK=true;kick();};
 function loadPics(){if(!frames.src){frames.src='lap-frames.webp';spec.src='spectro.webp';}}
 function drawFrame(ctx,x,y,w,h,t){if(!framesOK)return false;var k=clamp(Math.round(t),0,FR.n-1),c=k%FR.cols,r=(k-c)/FR.cols;
@@ -973,67 +689,7 @@ if(IO){
 }else{stageVis=true;}
 addEventListener('resize',kick);
 
-/* ---------- the whole lap: graphs to scrub, with the picture of each moment ---------- */
-var ch=$('lapchart'),pic=$('scrubPic'),scrubT=12.2,drawn=reduce?1:0,layA=null,layB=null,laySize='';
-var LN=[{k:'rpm',n:'RPM',lo:RMIN,hi:RMAX},{k:'gear',n:'Gear',lo:.5,hi:6.5,st:1},{k:'speed',n:'Speed',lo:40,hi:280},{k:'thr',n:'Throttle',lo:0,hi:100},{k:'brk',n:'Brake',lo:0,hi:100}];
-function geo(w,h){var L=w<560?62:86;return {L:L,T:8,pw:w-L-10,ph:h-8-26};}
-function laneY(g,li,L){var lh=g.ph/LN.length,yt=g.T+lh*li+lh*.13,yb=g.T+lh*(li+1)-lh*.13;return function(v){return yb-(clamp(v,L.lo,L.hi)-L.lo)/(L.hi-L.lo)*(yb-yt);};}
-function layer(w,h,dpr){var c=document.createElement('canvas');c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);var x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);return {c:c,x:x};}
-function series(x,g,li,L,arr,colour,width){
-  var Y=laneY(g,li,L),open=false,prev=null;x.beginPath();
-  for(var i=0;i<N;i++){var v=arr[i];if(v==null){open=false;prev=null;continue;}
-    var px=g.L+i/(N-1)*g.pw,py=Y(v);if(!open){x.moveTo(px,py);open=true;}else{if(L.st&&prev!==v)x.lineTo(px,Y(prev));x.lineTo(px,py);}prev=v;}
-  x.lineWidth=width;x.strokeStyle=colour;x.lineJoin='round';x.lineCap='round';x.stroke();
-}
-function buildLayers(w,h,dpr){
-  var g=geo(w,h),lh=g.ph/LN.length,A=layer(w,h,dpr),B=layer(w,h,dpr),x=A.x;
-  LN.forEach(function(L,li){
-    x.fillStyle='#EEF0F4';x.fillRect(g.L,g.T+lh*(li+1)-.5,g.pw,1);
-    x.fillStyle='#555B66';x.font='650 13px '+FONT;x.textAlign='left';x.fillText(L.n,0,g.T+lh*li+lh/2+4.5);
-    series(x,g,li,L,C[L.k],'#9AA3B2',3.4);
-    series(B.x,g,li,L,M[L.k],'#1F55F0',1.6);
-  });
-  x.fillStyle='#6B7280';x.font='500 12px '+FONT;
-  for(var s=0;s<=100;s+=20){var px=g.L+s/DUR*g.pw;x.textAlign=s===0?'left':'center';x.fillText(mmss(s),px,h-7);}
-  layA=A.c;layB=B.c;laySize=w+'x'+h+'x'+dpr;
-}
-function drawChart(){
-  var f=fit(ch),ctx=f.ctx,w=f.w,h=f.h,g=geo(w,h);
-  if(laySize!==w+'x'+h+'x'+f.dpr)buildLayers(w,h,f.dpr);
-  ctx.clearRect(0,0,w,h);ctx.drawImage(layA,0,0,w,h);
-  ctx.save();ctx.beginPath();ctx.rect(0,0,g.L+g.pw*drawn+1,h);ctx.clip();ctx.drawImage(layB,0,0,w,h);ctx.restore();
-  var i=idx(scrubT),px=g.L+i/(N-1)*g.pw;
-  ctx.fillStyle='#0C0D10';ctx.fillRect(px-.75,g.T,1.5,g.ph);
-  LN.forEach(function(L,li){var y=laneY(g,li,L)(M[L.k][i]);ctx.beginPath();ctx.arc(px,y,5,0,6.2832);ctx.fillStyle='#fff';ctx.fill();ctx.beginPath();ctx.arc(px,y,3.4,0,6.2832);ctx.fillStyle='#1F55F0';ctx.fill();});
-}
-function drawPic(){var f=fit(pic);f.ctx.clearRect(0,0,f.w,f.h);drawFrame(f.ctx,0,0,f.w,f.h,scrubT);}
-function readAt(t){
-  var i=idx(t),car=function(v,sfx){return 'car '+(v==null?'no reading':(sfx?v+sfx:nf(v)));};
-  $('r-t').textContent=Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60).toFixed(1);
-  $('r-rpm').textContent=nf(M.rpm[i]);$('r-rpm-c').textContent=car(C.rpm[i]);
-  $('r-gear').textContent=M.gear[i];$('r-gear-c').textContent=car(C.gear[i]);
-  $('r-speed').textContent=M.speed[i];$('r-speed-c').textContent=car(C.speed[i]);
-  $('r-thr').textContent=M.thr[i]+'%';$('r-thr-c').textContent=car(C.thr[i],'%');
-  $('r-brk').textContent=M.brk[i]+'%';$('r-brk-c').textContent=car(C.brk[i],'%');
-  ch.setAttribute('aria-valuenow',Math.round(t));
-  ch.setAttribute('aria-valuetext',mmss(t)+' into the lap. Heard: '+M.speed[i]+' kilometres an hour, gear '+M.gear[i]+', throttle '+M.thr[i]+' percent, brake '+M.brk[i]+' percent.');
-}
-function scrub(t){scrubT=clamp(t,0,DUR-.04);readAt(scrubT);drawChart();drawPic();}
-(function(){
-  var tAt=function(e){var r=ch.getBoundingClientRect(),g=geo(r.width,r.height);return clamp((e.clientX-r.left-g.L)/g.pw,0,1)*DUR;},down=false;
-  ch.addEventListener('pointerdown',function(e){down=true;try{ch.setPointerCapture(e.pointerId);}catch(x){}scrub(tAt(e));});
-  ch.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'||down)scrub(tAt(e));});
-  ['pointerup','pointercancel'].forEach(function(n){ch.addEventListener(n,function(){down=false;});});
-  ch.addEventListener('keydown',function(e){
-    var d={ArrowLeft:-1,ArrowRight:1,ArrowDown:-1,ArrowUp:1,PageDown:-10,PageUp:10}[e.key];
-    if(d){scrub(scrubT+d);e.preventDefault();}else if(e.key==='Home'){scrub(0);e.preventDefault();}else if(e.key==='End'){scrub(DUR);e.preventDefault();}
-  });
-  addEventListener('resize',function(){drawChart();drawPic();});
-  if(IO&&!reduce){var dio=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;dio.disconnect();loadPics();var t0=0;
-    requestAnimationFrame(function step(now){if(!t0)t0=now;var p=clamp((now-t0)/1700,0,1);drawn=1-Math.pow(1-p,3);drawChart();if(p<1)requestAnimationFrame(step);});},{threshold:.25});dio.observe(ch);}
-  scrub(scrubT);
-})();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){laySize='';drawChart();kick();});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){kick();});
 ui();draw(0);
 })();
 </script>

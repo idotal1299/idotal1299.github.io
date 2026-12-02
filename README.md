@@ -2,20 +2,18 @@
 
 # Ido Tal
 
-I love building software and motorsport.
+Backend automation developer. I built a model that hears a race car's speed, gear, throttle and brake in the sound of its engine.
 
 **Live site: [idotal1299.github.io](https://idotal1299.github.io)**
 
 ## What's on the site
 
-- **About me:** who I am beyond the code.
-- **Future Racing Tech:** my personal race-engineering app. A model hears a race car's RPM, gear, speed, throttle and brake in the sound of the engine. One real lap of Barcelona shows it, checked against the car's own telemetry.
-- **How I build:** the AI agents I work with, and the gate every feature passes.
-- **Experience:** work, service and studies.
+- **Home (`index.html`):** the lap with what the model heard drawn over it, how close it gets, the project in short, experience and contact.
+- **The full write-up (`project.html`):** Future Racing Tech step by step. One real lap of Barcelona checked against the car's own telemetry, how the model works, the tests, the app around it, and how I build.
 
 ## How the site is built
 
-One static page: HTML, CSS and plain JavaScript, with no framework and no build step. The lap's graphs and the video overlay are drawn on canvas, the type is Archivo, and GitHub Pages serves it.
+Two static pages: HTML, CSS and plain JavaScript, with no framework and no build step. The telemetry overlays and the lap's graphs are drawn on canvas, the type is Archivo, and GitHub Pages serves it. The homepage plays 0:08 to 0:36 of `lap.mp4` on a loop.
 
 ## Contact
 
